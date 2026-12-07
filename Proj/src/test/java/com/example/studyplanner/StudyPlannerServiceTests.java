@@ -54,4 +54,29 @@ class StudyPlannerServiceTests {
         assertEquals("Observer", service.getCourse(course.id()).lessons().get(1).title());
         assertThrows(NotFoundException.class, () -> service.getLesson(12345L));
     }
+
+    @Test
+    void summaryAggregatesTheSubtree() {
+        SemesterDto semester = service.addSemester(new NewSemesterRequest("Sem", null));
+        CourseDto sp = service.addCourse(semester.id(), new NewCourseRequest("SP", null));
+        CourseDto pw = service.addCourse(semester.id(), new NewCourseRequest("PW", null));
+        service.addLesson(sp.id(), new NewLessonRequest("Visitor", null, null, 60, 2));
+        service.addLesson(sp.id(), new NewLessonRequest("Observer", null, null, 45, 5));
+        service.addLesson(pw.id(), new NewLessonRequest("HTML", null, null, 30, 2));
+
+        SummaryDto summary = service.getSemesterSummary(semester.id());
+        assertEquals(2, summary.courseCount());
+        assertEquals(3, summary.lessonCount());
+        assertEquals(135, summary.totalMinutes());
+        assertEquals("2h 15m", summary.totalTime());
+        assertEquals(3.0, summary.averageDifficulty());
+        assertEquals("Observer", summary.hardestLesson());
+        assertEquals(2, summary.courses().size());
+        assertEquals(105, summary.courses().get(0).totalMinutes());
+
+        SummaryDto empty = service.getCourseSummary(
+                service.addCourse(semester.id(), new NewCourseRequest("Empty", null)).id());
+        assertEquals(0, empty.lessonCount());
+        assertNull(empty.hardestLesson());
+    }
 }
