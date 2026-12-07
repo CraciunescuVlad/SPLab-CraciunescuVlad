@@ -52,6 +52,7 @@ Fiecare functionalitate este dezvoltata pe un branch separat:
  Proj-view     - endpoint-uri pentru vizualizare (<view>)
  Proj-summary  - endpoint-uri pentru sumar (<summary>)
  Proj-ui       - interfata web
+ Proj-ui-redesign - interfata redesenata (dialoguri, carduri, panou lectie)
 
 Rulare
 ------
