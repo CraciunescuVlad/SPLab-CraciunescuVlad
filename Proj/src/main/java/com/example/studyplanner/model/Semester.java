@@ -1,5 +1,6 @@
 package com.example.studyplanner.model;
 
+import com.example.studyplanner.visitor.StudyVisitor;
 import jakarta.persistence.*;
 
 import java.util.ArrayList;
@@ -35,6 +36,13 @@ public class Semester {
     public void addCourse(Course course) {
         course.setSemester(this);
         courses.add(course);
+    }
+
+    public void accept(StudyVisitor visitor) {
+        visitor.visitSemester(this);
+        for (Course course : courses) {
+            course.accept(visitor);
+        }
     }
 
     public Long getId() {
