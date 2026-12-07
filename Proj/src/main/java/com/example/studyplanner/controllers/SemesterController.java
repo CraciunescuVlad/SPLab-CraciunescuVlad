@@ -9,6 +9,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/semesters")
 public class SemesterController {
@@ -17,6 +19,16 @@ public class SemesterController {
 
     public SemesterController(StudyPlannerService service) {
         this.service = service;
+    }
+
+    @GetMapping
+    public List<SemesterDto> getAllSemesters() {
+        return service.getAllSemesters();
+    }
+
+    @GetMapping("/{id}")
+    public SemesterDto getSemester(@PathVariable Long id) {
+        return service.getSemester(id);
     }
 
     @PostMapping
