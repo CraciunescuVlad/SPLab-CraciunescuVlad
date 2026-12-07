@@ -1,0 +1,78 @@
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: #f4f5f7;
+    color: #222;
+}
+
+header {
+    background: #2f4b7c;
+    color: white;
+    padding: 16px 24px;
+}
+header h1 { margin: 0; font-size: 1.5rem; }
+header p { margin: 4px 0 0; opacity: .8; }
+
+main {
+    display: grid;
+    grid-template-columns: minmax(320px, 1fr) minmax(320px, 1fr);
+    gap: 16px;
+    padding: 16px;
+}
+@media (max-width: 800px) { main { grid-template-columns: 1fr; } }
+
+.panel {
+    background: white;
+    border-radius: 8px;
+    padding: 16px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .1);
+}
+.panel h2 { margin-top: 0; font-size: 1.15rem; }
+
+.inline-form { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 12px; }
+.inline-form input, .inline-form textarea { flex: 1 1 140px; padding: 6px 8px; border: 1px solid #ccd; border-radius: 4px; font: inherit; }
+.inline-form textarea { flex-basis: 100%; min-height: 60px; }
+button {
+    padding: 6px 12px; border: none; border-radius: 4px;
+    background: #2f4b7c; color: white; cursor: pointer; font: inherit;
+}
+button.small { padding: 2px 8px; font-size: .8rem; }
+button.danger { background: #c0392b; }
+button.ghost { background: #e8ebf2; color: #2f4b7c; }
+
+ul.tree { list-style: none; padding-left: 18px; margin: 4px 0; }
+ul.tree.root { padding-left: 0; }
+.node { display: flex; align-items: center; gap: 6px; padding: 3px 0; }
+.node .label { cursor: pointer; }
+.node .label:hover { text-decoration: underline; }
+.node .meta { color: #888; font-size: .8rem; }
+.tag { font-size: .7rem; padding: 1px 6px; border-radius: 10px; color: white; }
+.tag.semester { background: #2f4b7c; }
+.tag.course { background: #a05195; }
+.tag.lesson { background: #f95d6a; }
+.hidden { display: none; }
+
+.muted { color: #888; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-bottom: 12px; }
+.stat { background: #f4f5f7; border-radius: 6px; padding: 10px; }
+.stat .value { font-size: 1.3rem; font-weight: 600; }
+.stat .name { font-size: .8rem; color: #666; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 6px; border-bottom: 1px solid #eee; }
+.bar { height: 8px; background: #a05195; border-radius: 4px; }
+
+.lesson-img { max-width: 100%; border-radius: 6px; margin-top: 8px; }
+.note { white-space: pre-wrap; background: #f9f9fb; padding: 10px; border-radius: 6px; }
+.difficulty { color: #f95d6a; letter-spacing: 2px; }
+
+#toast {
+    position: fixed; bottom: 16px; right: 16px;
+    background: #333; color: white; padding: 10px 14px; border-radius: 6px;
+    opacity: 0; transition: opacity .3s;
+}
+#toast.show { opacity: 1; }
+#toast.error { background: #c0392b; }

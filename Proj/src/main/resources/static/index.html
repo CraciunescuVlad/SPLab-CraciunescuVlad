@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Study Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <h1>Study Planner</h1>
+    <p>Semester → Course → Lesson</p>
+</header>
+
+<main>
+    <section class="panel">
+        <h2>Arbore</h2>
+        <form id="semesterForm" class="inline-form">
+            <input name="name" placeholder="Semestru nou (ex: Anul 3 - Sem 1)" required>
+            <input name="description" placeholder="Descriere (optional)">
+            <button>+ Semestru</button>
+        </form>
+        <div id="tree"><p class="muted">Se incarca...</p></div>
+    </section>
+
+    <section class="panel">
+        <h2 id="detailTitle">Detalii</h2>
+        <div id="detail"><p class="muted">Alege un semestru, un curs sau o lectie din arbore.</p></div>
+    </section>
+</main>
+
+<div id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
