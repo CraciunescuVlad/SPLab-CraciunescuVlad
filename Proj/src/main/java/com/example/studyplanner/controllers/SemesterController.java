@@ -4,6 +4,7 @@ import com.example.studyplanner.dto.CourseDto;
 import com.example.studyplanner.dto.NewCourseRequest;
 import com.example.studyplanner.dto.NewSemesterRequest;
 import com.example.studyplanner.dto.SemesterDto;
+import com.example.studyplanner.dto.SummaryDto;
 import com.example.studyplanner.service.StudyPlannerService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -29,6 +30,11 @@ public class SemesterController {
     @GetMapping("/{id}")
     public SemesterDto getSemester(@PathVariable Long id) {
         return service.getSemester(id);
+    }
+
+    @GetMapping("/{id}/summary")
+    public SummaryDto getSemesterSummary(@PathVariable Long id) {
+        return service.getSemesterSummary(id);
     }
 
     @PostMapping

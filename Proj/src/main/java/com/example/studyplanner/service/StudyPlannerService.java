@@ -7,6 +7,7 @@ import com.example.studyplanner.model.Semester;
 import com.example.studyplanner.persistence.CourseRepository;
 import com.example.studyplanner.persistence.LessonRepository;
 import com.example.studyplanner.persistence.SemesterRepository;
+import com.example.studyplanner.visitor.SummaryVisitor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -78,6 +79,28 @@ public class StudyPlannerService {
     @Transactional(readOnly = true)
     public LessonDto getLesson(Long id) {
         return LessonDto.from(findLesson(id));
+    }
+
+    // ---------- <summary> ----------
+
+    @Transactional(readOnly = true)
+    public SummaryDto getSemesterSummary(Long id) {
+        Semester semester = findSemester(id);
+        SummaryVisitor visitor = new SummaryVisitor();
+        semester.accept(visitor);
+        List<SummaryDto> perCourse = semester.getCourses().stream().map(this::summarize).toList();
+        return SummaryDto.of("semester", semester.getId(), semester.getName(), visitor, perCourse);
+    }
+
+    @Transactional(readOnly = true)
+    public SummaryDto getCourseSummary(Long id) {
+        return summarize(findCourse(id));
+    }
+
+    private SummaryDto summarize(Course course) {
+        SummaryVisitor visitor = new SummaryVisitor();
+        course.accept(visitor);
+        return SummaryDto.of("course", course.getId(), course.getName(), visitor, List.of());
     }
 
     // ---------- delete (sterge si subarborele) ----------

@@ -1,5 +1,6 @@
 package com.example.studyplanner.model;
 
+import com.example.studyplanner.visitor.StudyVisitor;
 import jakarta.persistence.*;
 
 /**
@@ -38,6 +39,10 @@ public class Lesson {
         this.imageUrl = imageUrl;
         this.studyMinutes = studyMinutes;
         this.difficulty = difficulty;
+    }
+
+    public void accept(StudyVisitor visitor) {
+        visitor.visitLesson(this);
     }
 
     public Long getId() {
