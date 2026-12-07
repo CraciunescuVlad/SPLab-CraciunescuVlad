@@ -1,5 +1,6 @@
 package com.example.studyplanner.controllers;
 
+import com.example.studyplanner.dto.LessonDto;
 import com.example.studyplanner.service.StudyPlannerService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -12,6 +13,11 @@ public class LessonController {
 
     public LessonController(StudyPlannerService service) {
         this.service = service;
+    }
+
+    @GetMapping("/{id}")
+    public LessonDto getLesson(@PathVariable Long id) {
+        return service.getLesson(id);
     }
 
     @DeleteMapping("/{id}")

@@ -40,4 +40,18 @@ class StudyPlannerServiceTests {
         assertThrows(NotFoundException.class,
                 () -> service.addCourse(9999L, new NewCourseRequest("C", null)));
     }
+
+    @Test
+    void viewReturnsTheWholeTree() {
+        SemesterDto semester = service.addSemester(new NewSemesterRequest("Sem", null));
+        CourseDto course = service.addCourse(semester.id(), new NewCourseRequest("SP", null));
+        service.addLesson(course.id(), new NewLessonRequest("Visitor", null, null, 30, 2));
+        service.addLesson(course.id(), new NewLessonRequest("Observer", null, null, 45, 4));
+
+        SemesterDto loaded = service.getSemester(semester.id());
+        assertEquals(1, loaded.courses().size());
+        assertEquals(2, loaded.courses().get(0).lessons().size());
+        assertEquals("Observer", service.getCourse(course.id()).lessons().get(1).title());
+        assertThrows(NotFoundException.class, () -> service.getLesson(12345L));
+    }
 }

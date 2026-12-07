@@ -2,6 +2,7 @@ package com.example.studyplanner.controllers;
 
 import com.example.studyplanner.dto.LessonDto;
 import com.example.studyplanner.dto.NewLessonRequest;
+import com.example.studyplanner.dto.CourseDto;
 import com.example.studyplanner.service.StudyPlannerService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -15,6 +16,11 @@ public class CourseController {
 
     public CourseController(StudyPlannerService service) {
         this.service = service;
+    }
+
+    @GetMapping("/{id}")
+    public CourseDto getCourse(@PathVariable Long id) {
+        return service.getCourse(id);
     }
 
     @PostMapping("/{id}/lessons")
