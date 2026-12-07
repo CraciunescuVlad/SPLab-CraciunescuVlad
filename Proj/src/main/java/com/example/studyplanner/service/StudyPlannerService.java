@@ -10,6 +10,8 @@ import com.example.studyplanner.persistence.SemesterRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+
 @Service
 @Transactional
 public class StudyPlannerService {
@@ -54,6 +56,28 @@ public class StudyPlannerService {
                 request.imageUrl(), minutes, difficulty);
         course.addLesson(lesson);
         return LessonDto.from(lessonRepository.save(lesson));
+    }
+
+    // ---------- <view> ----------
+
+    @Transactional(readOnly = true)
+    public List<SemesterDto> getAllSemesters() {
+        return semesterRepository.findAll().stream().map(SemesterDto::from).toList();
+    }
+
+    @Transactional(readOnly = true)
+    public SemesterDto getSemester(Long id) {
+        return SemesterDto.from(findSemester(id));
+    }
+
+    @Transactional(readOnly = true)
+    public CourseDto getCourse(Long id) {
+        return CourseDto.from(findCourse(id));
+    }
+
+    @Transactional(readOnly = true)
+    public LessonDto getLesson(Long id) {
+        return LessonDto.from(findLesson(id));
     }
 
     // ---------- delete (sterge si subarborele) ----------
