@@ -1,0 +1,61 @@
+PROIECT INDIVIDUAL - Sabloane de Proiectare
+Student: Craciunescu Vlad
+
+Tema: STUDY PLANNER - planificator de invatare pentru studenti
+=============================================================
+
+Descriere
+---------
+Aplicatia ajuta un student sa-si organizeze materia de invatat pe semestre.
+Datele sunt organizate ca o structura arborescenta (tree):
+
+    Semester  (ex: "Anul 3 - Semestrul 1")
+      └── Course  (ex: "Sabloane de Proiectare")
+            └── Lesson  (ex: "Composite Pattern")
+                  ├── Note        - notite (text)
+                  ├── Image       - URL catre o imagine / diagrama
+                  ├── Study time  - timp de studiu estimat (minute)
+                  └── Difficulty  - dificultate (1..5)
+
+Functionalitati
+---------------
+ - <add>     : adaugare semestru, curs intr-un semestru, lectie intr-un curs
+ - <view>    : vizualizarea arborelui complet sau a unui nod (semestru / curs / lectie)
+ - <summary> : statistici agregate pe semestru si pe curs:
+               numar de cursuri / lectii, timp total de studiu (ore si minute),
+               dificultate medie, cea mai grea lectie
+
+Tehnologii
+----------
+ - RESTful API: Spring Boot (Spring Web MVC)
+ - Baza de date: H2 (salvata pe disc) prin Spring Data JPA
+ - Interfata web: o pagina HTML + JavaScript (fetch) servita de Spring Boot
+
+Endpoint-uri REST (prefix /api)
+-------------------------------
+ GET    /api/semesters                         - lista semestrelor (tree complet)
+ GET    /api/semesters/{id}                    - un semestru cu cursurile si lectiile lui
+ POST   /api/semesters                         - adauga semestru
+ POST   /api/semesters/{id}/courses            - adauga curs in semestru
+ GET    /api/courses/{id}                      - un curs cu lectiile lui
+ POST   /api/courses/{id}/lessons              - adauga lectie in curs
+ GET    /api/lessons/{id}                      - o lectie
+ DELETE /api/semesters|courses|lessons/{id}    - stergere nod (si subarbore)
+ GET    /api/semesters/{id}/summary            - sumar semestru
+ GET    /api/courses/{id}/summary              - sumar curs
+
+Organizare git
+--------------
+Fiecare functionalitate este dezvoltata pe un branch separat:
+ Proj-setup    - descriere proiect, schelet Spring Boot, model + baza de date
+ Proj-add      - endpoint-uri pentru adaugare (<add>)
+ Proj-view     - endpoint-uri pentru vizualizare (<view>)
+ Proj-summary  - endpoint-uri pentru sumar (<summary>)
+ Proj-ui       - interfata web
+
+Rulare
+------
+ cd Proj
+ ./gradlew bootRun
+ Aplicatia porneste pe http://localhost:8082
+ Consola H2: http://localhost:8082/h2-console  (JDBC URL: jdbc:h2:file:./data/studydb)
