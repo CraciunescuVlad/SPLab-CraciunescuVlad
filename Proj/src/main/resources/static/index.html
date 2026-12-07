@@ -4,32 +4,43 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Study Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-    <h1>Study Planner</h1>
-    <p>Semester → Course → Lesson</p>
-</header>
+<div class="app">
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span>Study Planner</span>
+        </div>
+        <p class="sidebar-label">Semestrele tale</p>
+        <nav id="semesterList" class="semester-list" aria-label="Semestre"></nav>
+        <button class="btn btn-ink btn-block" id="newSemesterBtn">+ Semestru nou</button>
+    </aside>
 
-<main>
-    <section class="panel">
-        <h2>Arbore</h2>
-        <form id="semesterForm" class="inline-form">
-            <input name="name" placeholder="Semestru nou (ex: Anul 3 - Sem 1)" required>
-            <input name="description" placeholder="Descriere (optional)">
-            <button>+ Semestru</button>
-        </form>
-        <div id="tree"><p class="muted">Se incarca...</p></div>
-    </section>
+    <main id="main" class="main" tabindex="-1"></main>
+</div>
 
-    <section class="panel">
-        <h2 id="detailTitle">Detalii</h2>
-        <div id="detail"><p class="muted">Alege un semestru, un curs sau o lectie din arbore.</p></div>
-    </section>
-</main>
+<!-- fereastra pentru formulare (adaugare semestru / curs / lectie) -->
+<dialog id="formDialog" class="dialog">
+    <form id="dialogForm" method="dialog">
+        <h2 id="dialogTitle"></h2>
+        <div id="dialogFields"></div>
+        <p id="dialogError" class="form-error" role="alert"></p>
+        <div class="dialog-actions">
+            <button type="button" class="btn btn-ghost" id="dialogCancel">Renunță</button>
+            <button type="submit" class="btn btn-ink" id="dialogSubmit"></button>
+        </div>
+    </form>
+</dialog>
 
-<div id="toast"></div>
+<!-- panou lateral cu detaliile unei lectii -->
+<dialog id="lessonDrawer" class="drawer" aria-labelledby="drawerTitle"></dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
 <script src="app.js"></script>
 </body>
 </html>
